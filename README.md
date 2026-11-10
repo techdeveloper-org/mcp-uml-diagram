@@ -3,7 +3,7 @@
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![MCP](https://img.shields.io/badge/protocol-MCP%20stdio-lightgrey)
-![Part of claude-workflow-engine](https://img.shields.io/badge/part%20of-claude--workflow--engine-orange)
+![Part of ai-native-sdlc-engine](https://img.shields.io/badge/part%20of-claude--workflow--engine-orange)
 ![Domain 46 KG](https://img.shields.io/badge/Domain%2046%20KG-RS%3D1.0-brightgreen)
 
 An MCP server that auto-generates 14 UML diagram types directly from your codebase using a three-tier approach: pure AST analysis for structural diagrams (no LLM required), AST-plus-LLM hybrid for behavioral diagrams, and LLM-powered synthesis for high-level architectural diagrams. Output is written as Mermaid or PlantUML source files, with optional rendering to SVG or PNG via the free Kroki.io service. The server integrates into the Claude Workflow Engine pipeline as the Step 13 documentation node and can be used standalone inside any Claude Code session.
@@ -101,8 +101,8 @@ pip install mcp fastmcp
 This server depends on the `uml_generators` module from the Claude Workflow Engine. Clone it alongside this repo and set `PYTHONPATH`:
 
 ```bash
-git clone https://github.com/techdeveloper-org/claude-workflow-engine.git
-export PYTHONPATH=/path/to/claude-workflow-engine/scripts:$PYTHONPATH
+git clone https://github.com/techdeveloper-org/ai-native-sdlc-engine.git
+export PYTHONPATH=/path/to/ai-native-sdlc-engine/scripts:$PYTHONPATH
 ```
 
 ### 4. Configure Claude Code
@@ -118,7 +118,7 @@ Add the server to `~/.claude/settings.json`:
         "/path/to/mcp-uml-diagram/server.py"
       ],
       "env": {
-        "PYTHONPATH": "/path/to/claude-workflow-engine/scripts",
+        "PYTHONPATH": "/path/to/ai-native-sdlc-engine/scripts",
         "ANTHROPIC_API_KEY": "your_key_here"
       }
     }
@@ -285,7 +285,7 @@ server.py
   |     clients.py                              LazyClient pattern
   |
   +-- [engine dependency]
-        claude-workflow-engine/scripts/langgraph_engine/
+        ai-native-sdlc-engine/scripts/langgraph_engine/
           uml_generators.py                     UMLDiagramGenerator + KrokiRenderer
           diagrams/                             Strategy pattern: 14 diagram generators
           parsers/                              AST parsers (Python, Java, TS, Kotlin)
@@ -305,7 +305,7 @@ This MCP server is one of 13 servers in the **Claude Workflow Engine** ecosystem
 
 | Repository | Purpose |
 |------------|---------|
-| [`claude-workflow-engine`](https://github.com/techdeveloper-org/claude-workflow-engine) | Main pipeline — LangGraph orchestration, 8 active steps, 578-class call graph |
+| [`ai-native-sdlc-engine`](https://github.com/techdeveloper-org/ai-native-sdlc-engine) | Main pipeline — LangGraph orchestration, 8 active steps, 578-class call graph |
 | [`mcp-base`](https://github.com/techdeveloper-org/mcp-base) | Shared base package — MCPResponse, @mcp_tool_handler, AtomicJsonStore, LazyClient |
 | [`mcp-drawio-diagram`](https://github.com/techdeveloper-org/mcp-drawio-diagram) | Companion server — editable draw.io diagrams (12 types, no API needed) |
 
@@ -334,7 +334,7 @@ All 13 servers in the ecosystem:
 - Python 3.11+
 - `mcp >= 1.0.0`
 - `fastmcp >= 0.1.0`
-- `claude-workflow-engine` cloned and on `PYTHONPATH` (for `uml_generators` module)
+- `ai-native-sdlc-engine` cloned and on `PYTHONPATH` (for `uml_generators` module)
 - `ANTHROPIC_API_KEY` set in environment (required for Tier 2 and Tier 3 diagrams only)
 - `claude-global-library` cloned and `GLOBAL_LIBRARY_PATH` set (for Domain 46 KG context via `skill_context.py`; gracefully degrades if unavailable — Tier 1/2/3 tools still work, just without notation grounding)
 

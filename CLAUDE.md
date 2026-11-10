@@ -73,12 +73,12 @@ Run via `python server.py` — communicates over stdio using the MCP protocol.
 
 ## Engine Dependency
 
-Depends on scripts/langgraph_engine/uml_generators.py and diagrams/ package from claude-workflow-engine.
+Depends on scripts/langgraph_engine/uml_generators.py and diagrams/ package from ai-native-sdlc-engine.
 
 Set PYTHONPATH to include the workflow engine scripts directory before running:
 
 ```bash
-export PYTHONPATH=/path/to/claude-workflow-engine/scripts:$PYTHONPATH
+export PYTHONPATH=/path/to/ai-native-sdlc-engine/scripts:$PYTHONPATH
 ```
 
 ---
